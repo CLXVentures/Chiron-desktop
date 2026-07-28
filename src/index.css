@@ -1,0 +1,279 @@
+@import '@fontsource/jetbrains-mono/300.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/jetbrains-mono/600.css';
+@import '@fontsource/jetbrains-mono/700.css';
+@import '@fontsource/space-grotesk/300.css';
+@import '@fontsource/space-grotesk/400.css';
+@import '@fontsource/space-grotesk/500.css';
+@import '@fontsource/space-grotesk/600.css';
+@import '@fontsource/space-grotesk/700.css';
+@import '@fontsource/source-serif-4/300.css';
+@import '@fontsource/source-serif-4/400.css';
+@import '@fontsource/source-serif-4/500.css';
+@import '@fontsource/source-serif-4/600.css';
+
+:root {
+  /* deep dark default */
+  --bg-0: #050807;
+  --bg-1: #0A1410;
+  --bg-2: #0F1B16;
+  --surface: #122620;
+  --surface-2: #18342B;
+  --border-1: #1F3329;
+  --border-2: #2A4A3C;
+  --text-0: #E6F4E8;
+  --text-1: #B8CFBE;
+  --text-2: #6B8779;
+  --text-3: #3D5147;
+  --accent: #7FFFB8;
+  --accent-dim: #4DC993;
+  --accent-glow: rgba(127, 255, 184, 0.18);
+  --warn: #E8C547;
+  --danger: #FF5C5C;
+  --info: #5BB8FF;
+
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-sans: 'Space Grotesk', system-ui, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-body: var(--font-mono);
+
+  --row-h: 64px;
+  --gap: 12px;
+  --radius: 4px;
+}
+
+/* density variants */
+[data-density='compact'] { --row-h: 48px; --gap: 8px; }
+[data-density='comfortable'] { --row-h: 64px; --gap: 12px; }
+[data-density='airy'] { --row-h: 84px; --gap: 18px; }
+
+/* bg tone variants */
+[data-bg='soft'] {
+  --bg-0: #0A1A14;
+  --bg-1: #102521;
+  --bg-2: #15302A;
+  --surface: #1A3A33;
+  --surface-2: #224A40;
+  --border-1: #2A5044;
+  --border-2: #366659;
+}
+[data-bg='light'] {
+  --bg-0: #F0EDE6;
+  --bg-1: #E6E3DC;
+  --bg-2: #DDD9CF;
+  --surface: #D2CDC0;
+  --surface-2: #C5BFAE;
+  --border-1: #B8B0A0;
+  --border-2: #A29985;
+  --text-0: #0A1410;
+  --text-1: #243B33;
+  --text-2: #4A6358;
+  --text-3: #6B8779;
+  --accent: #1F8A5B;
+  --accent-dim: #14704A;
+  --accent-glow: rgba(31, 138, 91, 0.18);
+  --warn: #8F6B00;
+  --info: #1C6FB0;
+  --danger: #C8352F;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%;
+  background: var(--bg-0);
+  color: var(--text-1);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  font-feature-settings: 'tnum' 1, 'ss01' 1;
+  overflow: hidden;
+}
+body { font-variant-numeric: tabular-nums; }
+
+/* Subtle scanline overlay + dot grid baked into the body bg */
+body {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(127,255,184,0.022) 0px, rgba(127,255,184,0.022) 1px, transparent 1px, transparent 3px),
+    radial-gradient(circle, rgba(127,255,184,0.06) 1px, transparent 1px);
+  background-size: auto, 48px 48px;
+  background-position: 0 0, 0 0;
+}
+
+[data-bg='light'] body {
+  background-image: radial-gradient(circle, rgba(10,20,16,0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ambient texture variants (default 'grid' = base body rule) */
+[data-texture='dots'] body {
+  background-image: radial-gradient(circle, rgba(127,255,184,0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+[data-texture='lines'] body {
+  background-image: repeating-linear-gradient(0deg, rgba(127,255,184,0.03) 0px, rgba(127,255,184,0.03) 1px, transparent 1px, transparent 3px);
+  background-size: auto;
+}
+[data-texture='none'] body { background-image: none; }
+
+/* HUD corner-bracket frames toggle */
+[data-frames='off'] .hud-corner-tl,
+[data-frames='off'] .hud-corner-tr,
+[data-frames='off'] .hud-corner-bl,
+[data-frames='off'] .hud-corner-br { display: none; }
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  outline: none;
+}
+button { cursor: pointer; }
+
+/* Selection */
+::selection { background: var(--accent); color: var(--bg-0); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Scrollable regions that should hide their scrollbar chrome */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { width: 0; height: 0; display: none; }
+
+/* Reusable cockpit UI atoms */
+.hud-corner-tl, .hud-corner-tr, .hud-corner-bl, .hud-corner-br {
+  position: absolute;
+  width: 10px; height: 10px;
+  pointer-events: none;
+  border-color: var(--accent);
+}
+.hud-corner-tl { top: -1px; left: -1px; border-top: 1px solid; border-left: 1px solid; }
+.hud-corner-tr { top: -1px; right: -1px; border-top: 1px solid; border-right: 1px solid; }
+.hud-corner-bl { bottom: -1px; left: -1px; border-bottom: 1px solid; border-left: 1px solid; }
+.hud-corner-br { bottom: -1px; right: -1px; border-bottom: 1px solid; border-right: 1px solid; }
+
+.label {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  font-weight: 500;
+}
+.label-accent { color: var(--accent); }
+.num { font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--font-mono); }
+
+.blink {
+  animation: blink 1.4s steps(2, end) infinite;
+}
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+@keyframes liveLine {
+  0%, 100% { opacity: 0.32; }
+  50% { opacity: 1; }
+}
+
+#root { position: relative; z-index: 1; height: 100%; }
+
+/* View transition states */
+.view-enter { opacity: 1; }
+.live-enter { opacity: 1; }
+
+/* drift on orbs */
+@keyframes drift-1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(14px,-8px)} }
+@keyframes drift-2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-10px,12px)} }
+@keyframes drift-3 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(8px,10px)} }
+@keyframes drift-4 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-12px,-6px)} }
+@keyframes drift-5 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(6px,-14px)} }
+@keyframes drift-6 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-8px,8px)} }
+@keyframes spinSlow { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@keyframes pulseRing {
+  0% { opacity: 0.7; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.6); }
+}
+@keyframes scan {
+  0% { transform: translateY(-100%); opacity: 0; }
+  20% { opacity: 0.6; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+@keyframes cardDrop {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes pauseSlideIn {
+  from { opacity: 0; transform: translateX(-28px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes pauseFadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes viewIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* task fan "opens" together when the active world changes */
+@keyframes fanOpen {
+  from { opacity: 0; transform: translateX(-13px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+/* ── World-screen redesign motion ── */
+@keyframes rowIn {
+  from { transform: translateY(8px); }
+  to { transform: translateY(0); }
+}
+@keyframes queuePop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.32); }
+  100% { transform: scale(1); }
+}
+@keyframes railItemIn {
+  from { transform: translateX(14px); }
+  to { transform: translateX(0); }
+}
+@keyframes flyChip {
+  0% { opacity: 0.95; transform: translate(0,0) scale(1); }
+  70% { opacity: 0.9; }
+  100% { opacity: 0; transform: var(--fly-end) scale(0.55); }
+}
+@keyframes liveRowPulse {
+  0%, 100% { box-shadow: inset 2px 0 0 0 var(--live-accent), 0 0 0 0 transparent; }
+  50% { box-shadow: inset 2px 0 0 0 var(--live-accent), 0 0 16px -2px var(--live-accent); }
+}
+@keyframes panelDrop {
+  from { transform: translateY(-12px); }
+  to { transform: translateY(0); }
+}
+@keyframes panelPop {
+  from { transform: scale(0.965); }
+  to { transform: scale(1); }
+}
+@keyframes railSlideIn {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes dockSlideIn {
+  from { opacity: 0; transform: translateX(42px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes panelSweepIn {
+  from { opacity: 0; transform: translateX(-22px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .row-in, .rail-item-in { animation: none !important; }
+}
