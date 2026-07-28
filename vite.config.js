@@ -3,8 +3,8 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  // Served from https://clxventures.github.io/chiron-desktop/
-  base: '/chiron-desktop/',
+  // Relative base so the build works on both GitHub Pages (subpath) and Netlify (root)
+  base: './',
   server: {
     port: 5173,
   },
