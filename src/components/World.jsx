@@ -2288,12 +2288,16 @@ function DashStat({ label, value, sub, color }) {
 
 }
 
-function WorldDashboard({ world, onRename, onClose }) {
+function WorldDashboard({ world, onRename, onClose, onDelete }) {
   useEffectW(() => {
     const onKey = (e) => {if (e.key === 'Escape') onClose();};
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
+
+  const [deleteArmed, setDeleteArmed] = useStateW(false);
+  const deleteArmT = useRefW(null);
+  useEffectW(() => () => clearTimeout(deleteArmT.current), []);
 
   const tasks = world.tasks;
   const total = tasks.reduce((s, t) => s + t.estimate, 0);
@@ -2365,6 +2369,26 @@ function WorldDashboard({ world, onRename, onClose }) {
             </div>
             <EditableWorldName world={world} onRename={onRename} fontSize={20} />
           </div>
+          {onDelete &&
+          <button
+            onClick={() => {
+              if (!deleteArmed) {
+                setDeleteArmed(true);
+                clearTimeout(deleteArmT.current);
+                deleteArmT.current = setTimeout(() => setDeleteArmed(false), 2200);
+              } else {
+                clearTimeout(deleteArmT.current);
+                onDelete(world.id);
+              }
+            }}
+            style={{
+              ...navBtn, padding: '6px 10px',
+              color: deleteArmed ? 'var(--danger)' : 'var(--text-2)',
+              borderColor: deleteArmed ? 'var(--danger)' : 'var(--border-1)'
+            }}>
+            {deleteArmed ? '⚠ TAP TO CONFIRM DELETE' : '🗑 DELETE WORLD'}
+          </button>
+          }
           <button onClick={onClose} style={{ ...navBtn, padding: '6px 10px' }}>ESC ✕ CLOSE</button>
         </div>
 

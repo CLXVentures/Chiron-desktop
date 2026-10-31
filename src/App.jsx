@@ -1066,7 +1066,7 @@ function ArchivedList({ tasks, world, onRestore, onDelete }) {
   );
 }
 
-function StatsOverlay({ world, onClose, onRename, onUpdateTask, onDeleteTask }) {
+function StatsOverlay({ world, onClose, onRename, onUpdateTask, onDeleteTask, onDeleteWorld }) {
   useE(() => {
     const onKey = (e) => { if (e.key === 'Escape') onClose(); };
     window.addEventListener('keydown', onKey);
@@ -1081,7 +1081,7 @@ function StatsOverlay({ world, onClose, onRename, onUpdateTask, onDeleteTask }) 
     }}>
       <div onClick={(e) => e.stopPropagation()} className="no-scrollbar"
         style={{ width: 'min(1000px, 95vw)', maxHeight: '88vh', overflowY: 'auto', boxShadow: '0 32px 90px -24px rgba(0,0,0,0.82)', animation: 'panelIn 280ms cubic-bezier(0.2,0.8,0.2,1)' }}>
-        <WorldDashboard world={world} onRename={onRename} onClose={onClose} />
+        <WorldDashboard world={world} onRename={onRename} onClose={onClose} onDelete={onDeleteWorld} />
         {doneTasks.length > 0 && <CompletedList tasks={doneTasks} world={world} onUpdateTask={onUpdateTask} onDeleteTask={onDeleteTask} />}
         {archived.length > 0 && <ArchivedList tasks={archived} world={world} onRestore={(id) => onUpdateTask(id, { archived: false })} onDelete={onDeleteTask} />}
       </div>
@@ -1579,6 +1579,14 @@ function App3() {
     }]);
     return id;
   }
+  function deleteWorld(worldId) {
+    const w = worlds.find(x => x.id === worldId);
+    const taskIds = w ? w.tasks.map(t => t.id) : [];
+    setWorlds(ws => ws.filter(x => x.id !== worldId));
+    if (taskIds.length) setSession(s => s.filter(id => !taskIds.includes(id)));
+    setStatsOpen(false);
+    if (focusId === worldId) { setFocusId(null); setTrans(null); }
+  }
 
   const sysTime = now.toISOString().slice(11, 19);
   const focused = !!focusId;
@@ -1712,7 +1720,7 @@ function App3() {
       )}
 
       {statsOpen && activeWorld && (
-        <StatsOverlay world={activeWorld} onClose={() => setStatsOpen(false)} onRename={updateWorld} onUpdateTask={updateTask} onDeleteTask={deleteTask} />
+        <StatsOverlay world={activeWorld} onClose={() => setStatsOpen(false)} onRename={updateWorld} onUpdateTask={updateTask} onDeleteTask={deleteTask} onDeleteWorld={deleteWorld} />
       )}
     </div>
   );
